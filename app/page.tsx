@@ -48,8 +48,8 @@ export default function Home() {
         {/* Background Image with overlay */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/college-campus.png"
-            alt="Saint Maalik College Campus Building"
+            src="/images/monogram.jpg"
+            alt="Sant Maalik Memorial Institute Campus"
             fill
             className="object-cover object-center opacity-40 transition-transform duration-700 hover:scale-103"
             priority
@@ -125,7 +125,7 @@ export default function Home() {
       <section className="bg-slate-50 py-16 md:py-20 flex-1">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            
+
             {/* Left/Middle Column: Welcome & About */}
             <div className="lg:col-span-2 space-y-8 bg-white p-8 md:p-10 rounded-2xl border border-slate-100 shadow-xs">
               <div className="space-y-4">
@@ -162,7 +162,7 @@ export default function Home() {
 
             {/* Right Column: Latest Announcements & Quick Links */}
             <div className="space-y-6">
-              
+
               {/* Announcements Card */}
               <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-xs">
                 <div className="flex items-center gap-2 mb-4 border-b border-slate-100 pb-3">
@@ -172,7 +172,7 @@ export default function Home() {
                   </span>
                   <h3 className="font-bold text-slate-900">Latest Announcements</h3>
                 </div>
-                
+
                 <div className="space-y-4">
                   <div className="group border-b border-slate-50 pb-3 last:border-0 last:pb-0">
                     <span className="text-2xs font-semibold text-slate-400">June 14, 2026</span>
