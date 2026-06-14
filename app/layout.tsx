@@ -15,16 +15,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Saint Maalik College of Arts & Sciences",
+  title: "Sant Maalik Memorial Institute (SMMI), Gaya",
   description:
-    "Official website of Saint Maalik College of Arts & Sciences. Explore our courses, view academic downloads, and contact our admissions desk.",
+    "Official website of Sant Maalik Memorial Institute (SMMI), Gaya. NCTE recognised teacher training institute offering B. Ed. programmes.",
   keywords: [
-    "Saint Maalik College",
-    "College Website",
-    "Arts and Sciences",
-    "Admission Form",
-    "Attendance Report",
-    "Higher Education",
+    "Sant Maalik Memorial Institute",
+    "SMMI Gaya",
+    "Teacher Training Bihar",
+    "B.Ed. Admission Gaya",
+    "B.Ed. Application Form",
+    "Attendance Report SMMI",
   ],
 };
 

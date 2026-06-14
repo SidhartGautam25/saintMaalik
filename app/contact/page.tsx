@@ -113,7 +113,25 @@ export default function Contact() {
               </h3>
 
               <div className="space-y-4">
-                {/* Address */}
+                {/* Management Trust */}
+                <div className="flex gap-4">
+                  <div className="bg-slate-100 text-blue-900 p-2.5 h-10 w-10 rounded-lg shrink-0 flex items-center justify-center">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Management & Trust</h4>
+                    <p className="text-sm text-slate-700 mt-1 font-semibold leading-snug">
+                      Maalik Memorial Socio Economic Development Trust
+                    </p>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Secretary: Mr. Shiv Ranjan (Mobile: 9431224398)
+                    </p>
+                  </div>
+                </div>
+
+                {/* College Campus Address */}
                 <div className="flex gap-4">
                   <div className="bg-slate-100 text-blue-900 p-2.5 h-10 w-10 rounded-lg shrink-0 flex items-center justify-center">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -122,9 +140,24 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Campus Address</h4>
+                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">College Address</h4>
                     <p className="text-sm text-slate-700 mt-1 font-medium leading-relaxed">
-                      Saint Maalik Campus, Vidya Vihar, Sector-4, New Delhi - 110001, India
+                      At & P.O.- Bazaura, P.S. - Dobhi, Gaya - 824201, Bihar
+                    </p>
+                  </div>
+                </div>
+
+                {/* City Office Address */}
+                <div className="flex gap-4">
+                  <div className="bg-slate-100 text-blue-900 p-2.5 h-10 w-10 rounded-lg shrink-0 flex items-center justify-center">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">City Office</h4>
+                    <p className="text-sm text-slate-700 mt-1 font-medium leading-relaxed">
+                      73, Swarajpuri Road, Gaya - 823001, Bihar
                     </p>
                   </div>
                 </div>
@@ -137,9 +170,9 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Phone Helpline</h4>
+                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">B. Ed. Admission Helpline</h4>
                     <p className="text-sm text-slate-700 mt-1 font-medium">
-                      +91 11 2345 6789 / 90
+                      09431224398, 09934060019
                     </p>
                   </div>
                 </div>
@@ -153,25 +186,9 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Email Inquiry</h4>
-                    <a href="mailto:contact@saintmaalik.edu.in" className="text-sm text-blue-950 font-semibold hover:underline mt-1 block">
-                      contact@saintmaalik.edu.in
+                    <a href="mailto:contact@smmi.org.in" className="text-sm text-blue-950 font-semibold hover:underline mt-1 block">
+                      contact@smmi.org.in
                     </a>
-                  </div>
-                </div>
-
-                {/* Office Hours */}
-                <div className="flex gap-4">
-                  <div className="bg-slate-100 text-blue-900 p-2.5 h-10 w-10 rounded-lg shrink-0 flex items-center justify-center">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Office Hours</h4>
-                    <p className="text-sm text-slate-700 mt-1 font-medium">
-                      Monday – Saturday: 9:00 AM – 5:00 PM
-                    </p>
-                    <p className="text-2xs text-slate-400 mt-0.5">Sunday & Public Holidays: Closed</p>
                   </div>
                 </div>
               </div>
@@ -203,9 +220,9 @@ export default function Contact() {
                   </svg>
                 </div>
                 
-                <h4 className="font-bold text-slate-800 text-xs mt-3 relative z-10">Saint Maalik Campus</h4>
+                <h4 className="font-bold text-slate-800 text-xs mt-3 relative z-10">SMMI Campus</h4>
                 <p className="text-3xs text-slate-500 mt-1 max-w-xs relative z-10">
-                  Located near the Sector-4 Metro Station. Parking available on-site for visitors.
+                  Located at Bazaura, Dobhi, Gaya, Bihar. Visitor parking is available inside the main gate.
                 </p>
                 <a
                   href="https://maps.google.com"
@@ -239,7 +256,7 @@ export default function Contact() {
                   <div className="space-y-2">
                     <h3 className="font-serif font-bold text-2xl text-slate-900">Message Sent Successfully!</h3>
                     <p className="text-sm text-slate-500 max-w-sm mx-auto leading-relaxed">
-                      Thank you for contacting Saint Maalik College. Our administrative helpdesk will review your inquiry and respond to your email shortly.
+                      Thank you for contacting Sant Maalik Memorial Institute. Our administrative office will review your inquiry and respond to your email shortly.
                     </p>
                   </div>
 

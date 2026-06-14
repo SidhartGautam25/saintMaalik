@@ -41,7 +41,7 @@ const documents = [
   },
   {
     id: 4,
-    title: "College Prospectus 2026-27",
+    title: "SMMI Prospectus 2026-27",
     description:
       "Comprehensive information guide containing detailed course outlines, fee structure, academic faculty, and college regulations.",
     fileName: "college-prospectus.pdf",

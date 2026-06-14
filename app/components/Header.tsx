@@ -51,11 +51,11 @@ export default function Header() {
               </svg>
             </div>
             <div className="flex flex-col">
-              <span className="font-serif font-bold text-lg leading-tight text-blue-900 tracking-tight">
-                Saint Maalik College
+              <span className="font-serif font-bold text-md md:text-lg leading-tight text-blue-900 tracking-tight">
+                Sant Maalik Memorial Institute
               </span>
-              <span className="text-2xs font-sans text-slate-500 uppercase tracking-widest leading-none">
-                Arts & Sciences
+              <span className="text-3xs md:text-2xs font-sans text-slate-500 uppercase tracking-widest leading-none">
+                Teacher Training (SMMI)
               </span>
             </div>
           </Link>

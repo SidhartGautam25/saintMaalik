@@ -33,14 +33,14 @@ export default function Footer() {
                 </svg>
               </div>
               <span className="font-serif font-bold text-lg text-white tracking-tight">
-                Saint Maalik College
+                Sant Maalik Memorial Institute
               </span>
             </div>
             <p className="text-sm text-slate-400 max-w-sm">
-              Dedicated to academic excellence, innovative research, and holistic development. Empowering students since 1998.
+              Managed by: Maalik Memorial Socio Economic Development Trust. Preparing a solid base for trainees to match with national and international educational atmospheres.
             </p>
             <p className="text-xs text-amber-500 font-medium">
-              Accredited with &apos;A&apos; Grade by NAAC • UGC Recognized • AICTE Approved
+              NCTE Recognized • Approved by MHRD, Govt. of India & Bihar
             </p>
           </div>
 
@@ -105,7 +105,7 @@ export default function Footer() {
                   />
                 </svg>
                 <span>
-                  Saint Maalik Campus, Vidya Vihar, Sector-4, New Delhi - 110001, India
+                  At & P.O.- Bazaura, P.S. - Dobhi, Gaya - 824201, Bihar
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
@@ -123,7 +123,7 @@ export default function Footer() {
                     d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
                   />
                 </svg>
-                <span>+91 11 2345 6789 / 90</span>
+                <span>09431224398, 09934060019</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <svg
@@ -141,10 +141,10 @@ export default function Footer() {
                   />
                 </svg>
                 <a
-                  href="mailto:contact@saintmaalik.edu.in"
+                  href="mailto:contact@smmi.org.in"
                   className="hover:underline hover:text-white"
                 >
-                  contact@saintmaalik.edu.in
+                  contact@smmi.org.in
                 </a>
               </li>
             </ul>
@@ -152,7 +152,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-slate-800 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
-          <p>© {currentYear} Saint Maalik College of Arts & Sciences. All rights reserved.</p>
+          <p>© {currentYear} Sant Maalik Memorial Institute. All rights reserved.</p>
           <p className="flex gap-4">
             <span className="hover:text-slate-400 cursor-pointer">Privacy Policy</span>
             <span>•</span>

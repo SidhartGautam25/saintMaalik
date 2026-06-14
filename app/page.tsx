@@ -4,8 +4,8 @@ import Link from "next/link";
 export default function Home() {
   const recognitionItems = [
     {
-      title: "UGC Recognized",
-      description: "Recognized under Sections 2(f) and 12(B) of the UGC Act, 1956, ensuring high standard guidelines.",
+      title: "NCTE Recognized",
+      description: "Recognised by National Council for Teacher Education (NCTE), Govt. of India.",
       icon: (
         <svg className="w-8 h-8 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -13,8 +13,8 @@ export default function Home() {
       ),
     },
     {
-      title: "Accredited Grade 'A'",
-      description: "Accredited with an 'A' grade by the National Assessment and Accreditation Council (NAAC).",
+      title: "MHRD Approved",
+      description: "Approved by Ministry of Human Resource Development, Govt. of India & Govt. of Bihar.",
       icon: (
         <svg className="w-8 h-8 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -22,8 +22,8 @@ export default function Home() {
       ),
     },
     {
-      title: "State University Affiliated",
-      description: "Permanently affiliated with the State Technical University for academic curricula and degrees.",
+      title: "Managed by Trust",
+      description: "Managed by the Maalik Memorial Socio Economic Development Trust.",
       icon: (
         <svg className="w-8 h-8 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -31,8 +31,8 @@ export default function Home() {
       ),
     },
     {
-      title: "AICTE Approved",
-      description: "Approved by the All India Council for Technical Education for professional courses.",
+      title: "Teacher Training",
+      description: "Aims to prepare trained teachers to match national and international competitive standards.",
       icon: (
         <svg className="w-8 h-8 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -63,13 +63,13 @@ export default function Home() {
             Admissions Open 2026 - 2027
           </span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-white mb-6">
-            Saint Maalik College
+            Sant Maalik Memorial
             <span className="block text-amber-400 text-2xl md:text-3xl lg:text-4xl font-sans font-light tracking-wide mt-2">
-              Of Arts & Sciences
+              Institute (SMMI), Gaya
             </span>
           </h1>
           <p className="text-base md:text-lg text-slate-300 mb-8 max-w-xl leading-relaxed">
-            Empowering students with knowledge, values, and leadership skills for a changing world. Discover our rich legacy, modern laboratories, and vibrant campus life.
+            Recognised by NCTE and Ministry of Human Resource Development, Govt. of India & Govt. of Bihar. Dedicated to preparing a solid base for future teachers.
           </p>
           <div className="flex flex-wrap gap-4">
             <Link
@@ -130,13 +130,16 @@ export default function Home() {
             <div className="lg:col-span-2 space-y-8 bg-white p-8 md:p-10 rounded-2xl border border-slate-100 shadow-xs">
               <div className="space-y-4">
                 <h2 className="text-2xl md:text-3xl font-serif font-bold text-slate-900">
-                  Welcome to Saint Maalik College
+                  Welcome to Sant Maalik Memorial Institute
                 </h2>
                 <p className="text-base text-slate-600 leading-relaxed">
-                  Saint Maalik College has stood as a beacon of learning, integrity, and student development since its inception. Located on a state-of-the-art campus, the college offers undergraduate and postgraduate courses in fields spanning Computer Science, Commerce, and Humanities.
+                  Sant Maalik Memorial Institute, Gaya is recognised by the National Council for Teacher Education (NCTE), Govt. of India. The College is also recognised by the Ministry of Human Resource Development, Govt. of India & Bihar.
                 </p>
                 <p className="text-base text-slate-600 leading-relaxed">
-                  Our emphasis is not only on academic excellence but also on practical experience, ethical training, and social responsibility. With a team of highly dedicated professors and modern research amenities, we provide a nurturing environment where students can fulfill their academic aspirations and unlock their creative potentials.
+                  On the demand of fast multiplying needs of the hour, SMMI has been in efforts to cope-up with the prevailing set-up of the people&apos;s mind to prepare a solid base for trainees, enabling them to match with national and international competitive atmospheres. This institute leaves no stone unturned to achieve the goal by providing all facilities in the right direction.
+                </p>
+                <p className="text-sm text-slate-500 italic border-l-2 border-amber-500 pl-4 py-1 leading-relaxed">
+                  Our curriculum aims at developing in the student teachers concepts, competencies, attitudes, and skills related to developmentally appropriate child-centred activities and play-based teacher training approaches.
                 </p>
               </div>
 
