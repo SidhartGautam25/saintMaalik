@@ -1,7 +1,128 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+const academicPrograms = [
+  {
+    title: "Bachelor of Education (B.Ed.)",
+    duration: "2 Years (Regular)",
+    intake: "100 Seats",
+    affiliation: "NCTE Recognized & Affiliated to Magadh University",
+    eligibility: "Graduation or Post-Graduation with minimum 50% marks (45% for reserved categories) in science/social science/humanities/commerce stream.",
+    badge: "Primary Programme",
+    color: "from-blue-900 to-indigo-900",
+    icon: (
+      <svg className="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+      </svg>
+    )
+  },
+  {
+    title: "Diploma in Elementary Education (D.El.Ed.)",
+    duration: "2 Years (Regular)",
+    intake: "100 Seats",
+    affiliation: "NCTE Recognized & approved by BSEB, Patna",
+    eligibility: "10+2 / Intermediate or equivalent with minimum 50% marks (45% for reserved categories).",
+    badge: "Diploma Programme",
+    color: "from-slate-900 to-blue-950",
+    icon: (
+      <svg className="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 4a2 2 0 00-2-2v3a2 2 0 11-4 0V7a2 2 0 012-2h4a2 2 0 012 2v11a2 2 0 01-2 2z" />
+      </svg>
+    )
+  }
+];
+
+const campusFacilities = [
+  {
+    name: "Modern ICT Lab",
+    description: "Equipped with high-speed internet, modern computers, and teaching software for digital literacy.",
+    icon: (
+      <svg className="w-6 h-6 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg>
+    )
+  },
+  {
+    name: "Well-Stocked Library",
+    description: "Thousands of books, journals, encyclopedias, and digital databases for research and studies.",
+    icon: (
+      <svg className="w-6 h-6 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+      </svg>
+    )
+  },
+  {
+    name: "Science & Psychology Labs",
+    description: "Practical experimentation zones with modern instruments, apparatus, and testing tools.",
+    icon: (
+      <svg className="w-6 h-6 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+      </svg>
+    )
+  },
+  {
+    name: "Spacious Seminar Hall",
+    description: "State-of-the-art auditorium for guest lectures, cultural gatherings, and interactive seminars.",
+    icon: (
+      <svg className="w-6 h-6 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+      </svg>
+    )
+  },
+  {
+    name: "Sports & Fitness Ground",
+    description: "A wide playground facilitating track events, indoor-outdoor games, and teacher physical training.",
+    icon: (
+      <svg className="w-6 h-6 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+    )
+  },
+  {
+    name: "Smart Audio-Visual Classrooms",
+    description: "Spacious classrooms featuring overhead projectors, premium audio aids, and whiteboards.",
+    icon: (
+      <svg className="w-6 h-6 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+      </svg>
+    )
+  }
+];
+
+const faqs = [
+  {
+    question: "What is the admission procedure for B.Ed. and D.El.Ed.?",
+    answer: "Admission is conducted as per the regulations of Bihar School Examination Board (BSEB) for D.El.Ed. and Magadh University / Bihar State CET-B.Ed. guidelines for the B.Ed. program. Candidates must clear the state-level entrance exam."
+  },
+  {
+    question: "Is Sant Maalik Memorial Institute recognized by NCTE?",
+    answer: "Yes, SMMI is fully recognized by the National Council for Teacher Education (NCTE), Eastern Regional Committee, Bhubaneswar, and is approved by the Ministry of Human Resource Development, Govt. of India."
+  },
+  {
+    question: "What are the eligibility requirements for the B.Ed. course?",
+    answer: "Candidates must have completed graduation or post-graduation with at least 50% aggregate marks (45% for SC/ST/OBC/Differently Abled categories) from a recognized university."
+  },
+  {
+    question: "Does the college offer hostel facilities?",
+    answer: "We support outstation students by offering boarding guidance and local hostel networks nearby, along with fully functional transport support to and from the Gaya city center."
+  },
+  {
+    question: "What is the fee structure for courses at SMMI?",
+    answer: "The fee structure is fully compliant with state regulatory board guidelines. For a detailed breakdown of academic fees, security deposits, and uniform charges, please visit the downloads center or contact our admissions office."
+  }
+];
+
 export default function Home() {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  const toggleFaq = (idx: number) => {
+    setOpenFaq(openFaq === idx ? null : idx);
+  };
+
   const recognitionItems = [
     {
       title: "NCTE Recognized",
@@ -44,49 +165,65 @@ export default function Home() {
   return (
     <div className="flex flex-col w-full min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-slate-900 text-white min-h-[460px] md:min-h-[520px] flex items-center overflow-hidden">
-        {/* Background Image with overlay */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/monogram.jpg"
-            alt="Sant Maalik Memorial Institute Campus"
-            fill
-            className="object-cover object-center opacity-40 transition-transform duration-700 hover:scale-103"
-            priority
-          />
-          <div className="absolute inset-0 bg-linear-to-r from-slate-950 via-slate-900/90 to-transparent"></div>
-        </div>
+      <section className="relative bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white overflow-hidden py-16 lg:py-24">
+        {/* Background glow effects */}
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/4"></div>
+        <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-amber-500/5 rounded-full blur-3xl pointer-events-none translate-y-1/3 -translate-x-1/4"></div>
 
-        {/* Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 flex flex-col items-start max-w-2xl lg:max-w-4xl">
-          <span className="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-6 animate-pulse">
-            Admissions Open 2026 - 2027
-          </span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-white mb-6">
-            Sant Maalik Memorial
-            <span className="block text-amber-400 text-2xl md:text-3xl lg:text-4xl font-sans font-light tracking-wide mt-2">
-              Institute (SMMI), Gaya
-            </span>
-          </h1>
-          <p className="text-base md:text-lg text-slate-300 mb-8 max-w-xl leading-relaxed">
-            Recognised by NCTE and Ministry of Human Resource Development, Govt. of India & Govt. of Bihar. Dedicated to preparing a solid base for future teachers.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Link
-              href="/downloads"
-              className="px-6 py-3 bg-amber-500 text-slate-950 font-semibold rounded-md shadow-md hover:bg-amber-400 transition-all duration-200 text-sm flex items-center gap-2"
-            >
-              <span>Download Application Form</span>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-            </Link>
-            <Link
-              href="/contact"
-              className="px-6 py-3 border border-slate-400 text-white font-medium rounded-md hover:bg-white/10 hover:border-white transition-all duration-200 text-sm"
-            >
-              Contact Admissions
-            </Link>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            {/* Left Column: Text Content */}
+            <div className="lg:col-span-7 flex flex-col items-start space-y-6 text-left">
+              <span className="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider animate-pulse">
+                Admissions Open 2026 - 2027
+              </span>
+              
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-white leading-tight">
+                Sant Maalik Memorial
+                <span className="block text-amber-400 text-2xl md:text-3xl lg:text-4xl font-sans font-light tracking-wide mt-2">
+                  Institute (SMMI), Gaya
+                </span>
+              </h1>
+              
+              <p className="text-base md:text-lg text-slate-300 max-w-xl leading-relaxed">
+                Recognised by NCTE and Ministry of Human Resource Development, Govt. of India & Govt. of Bihar. Dedicated to preparing a solid base for future teachers.
+              </p>
+              
+              <div className="flex flex-wrap gap-4 pt-2">
+                <Link
+                  href="/downloads"
+                  className="px-6 py-3 bg-amber-500 text-slate-950 font-semibold rounded-md shadow-md hover:bg-amber-400 transition-all duration-200 text-sm flex items-center gap-2"
+                >
+                  <span>Download Application Form</span>
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                </Link>
+                <Link
+                  href="/contact"
+                  className="px-6 py-3 border border-slate-400 text-white font-medium rounded-md hover:bg-white/10 hover:border-white transition-all duration-200 text-sm"
+                >
+                  Contact Admissions
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Column: Image */}
+            <div className="lg:col-span-5 flex justify-center w-full">
+              <div className="relative w-full max-w-md lg:max-w-none aspect-[4/3] sm:aspect-video lg:aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-white/10 group">
+                <Image
+                  src="/images/monogram.jpg"
+                  alt="Sant Maalik Memorial Institute Campus"
+                  fill
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  priority
+                />
+                {/* Subtle dark overlay gradient only at bottom for depth */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/20 via-transparent to-transparent"></div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
@@ -115,6 +252,89 @@ export default function Home() {
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 mb-2">{item.title}</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Academic Programs Offered */}
+      <section className="bg-slate-50 py-16 md:py-20 border-b border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <h2 className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-3">
+              Academic Offerings
+            </h2>
+            <p className="text-3xl font-serif font-bold text-slate-900 tracking-tight">
+              Our Professional Programs
+            </p>
+            <div className="w-12 h-1 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+            <p className="text-sm text-slate-500 mt-4 max-w-xl mx-auto">
+              Empowering student-teachers with government-approved B.Ed. and D.El.Ed. training courses to achieve teaching excellence.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {academicPrograms.map((prog, idx) => (
+              <div
+                key={idx}
+                className="relative bg-white border border-slate-100 rounded-2xl p-6 md:p-8 shadow-xs hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col justify-between group"
+              >
+                {/* Decorative theme pattern */}
+                <div className="absolute right-0 top-0 w-24 h-24 bg-linear-to-br from-blue-900/5 to-amber-500/5 rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform duration-500"></div>
+
+                <div className="space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-3xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-blue-50 text-blue-900 border border-blue-100">
+                      {prog.badge}
+                    </span>
+                    <div className="flex gap-2">
+                      <span className="text-3xs font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-100">
+                        {prog.duration}
+                      </span>
+                      <span className="text-3xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
+                        {prog.intake}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 bg-blue-900 rounded-xl shadow-xs shrink-0">
+                      {prog.icon}
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-slate-900 tracking-tight group-hover:text-blue-900 transition-colors">
+                        {prog.title}
+                      </h3>
+                      <p className="text-2xs text-slate-400 mt-1 font-medium">{prog.affiliation}</p>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-slate-100 pt-4 mt-4 space-y-2">
+                    <h4 className="text-2xs font-bold text-slate-400 uppercase tracking-widest">Eligibility Criteria</h4>
+                    <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                      {prog.eligibility}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-6 mt-6 border-t border-slate-50 flex flex-wrap gap-3 items-center justify-between">
+                  <Link
+                    href="/downloads"
+                    className="text-xs font-semibold text-blue-900 hover:text-amber-500 transition-colors flex items-center gap-1.5"
+                  >
+                    <span>Download Course Prospectus</span>
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="text-xs font-bold bg-blue-900 text-white hover:bg-amber-500 px-4 py-2 rounded-md transition-colors shadow-xs"
+                  >
+                    Apply Now
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
@@ -225,6 +445,428 @@ export default function Home() {
 
             </div>
 
+          </div>
+        </div>
+      </section>
+
+      {/* Director's Message Section */}
+      <section className="bg-blue-950 text-white py-16 md:py-24 relative overflow-hidden">
+        {/* Subtle decorative background glow */}
+        <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute top-1/3 right-1/4 w-72 h-72 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left Column: Avatar */}
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="relative group">
+                {/* Glow ring */}
+                <div className="absolute -inset-1 bg-gradient-to-tr from-amber-500 to-blue-600 rounded-full blur-md opacity-30 group-hover:opacity-50 transition duration-1000"></div>
+                <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full bg-slate-300 border-4 border-white/10 shadow-2xl overflow-hidden flex items-end justify-center">
+                  {/* High quality silhouette SVG */}
+                  <svg className="w-4/5 h-4/5 text-slate-500 translate-y-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Message */}
+            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+              <div>
+                <span className="text-xs font-bold text-amber-400 uppercase tracking-widest block mb-2">
+                  Welcome to SMMI
+                </span>
+                <h2 className="text-3xl md:text-4xl font-serif font-bold text-white tracking-tight">
+                  Director&apos;s Message
+                </h2>
+                <div className="w-16 h-1 bg-amber-500 mx-auto lg:mx-0 mt-3 rounded-full"></div>
+              </div>
+
+              <div className="space-y-4 text-blue-100/90 text-sm md:text-base leading-relaxed">
+                <p>
+                  We aim to work for equipping our students with the best of skill sets, knowledge, and a winning attitude to avail all opportunities locally, as well as worldwide, and build a great future for our country and the world at large. At the same time, they need to fulfill their dreams by shaping their own destiny.
+                </p>
+                <p>
+                  We are committed to creating pathways that connect human potential to reality, promise to performance, and ambition to achievement, in order to bridge the gap between the demand and supply of skilled manpower, in terms of quality and quantity, to ensure incessant economic growth.
+                </p>
+              </div>
+
+              <div className="pt-2">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 border border-white/20 hover:border-amber-400 text-white hover:text-amber-400 px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 hover:shadow-lg hover:shadow-amber-500/5 group"
+                >
+                  <span>Read More</span>
+                  <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* School Activities Section */}
+      <section className="bg-white py-16 md:py-20 border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <h2 className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-3">
+              Campus Life
+            </h2>
+            <p className="text-3xl font-serif font-bold text-slate-900 tracking-tight">
+              School Activities & Training Highlights
+            </p>
+            <div className="w-12 h-1 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+            <p className="text-sm text-slate-500 mt-4 max-w-xl mx-auto">
+              Our trainees participate in diverse academic, practical, and co-curricular programs designed to build comprehensive educational leadership.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* Activity 1 */}
+            <div className="group bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:bg-white hover:border-slate-200/60 transition-all duration-300 flex flex-col h-full">
+              {/* Image Placeholder */}
+              <div className="relative aspect-video w-full bg-linear-to-br from-slate-50 to-slate-100 flex flex-col items-center justify-center border-b border-slate-100 group-hover:from-blue-50/50 group-hover:to-amber-50/30 transition-all duration-300">
+                <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px] opacity-60"></div>
+                <div className="relative z-10 flex flex-col items-center gap-2 p-4 text-center">
+                  <div className="p-3 bg-white rounded-full shadow-xs text-slate-400 group-hover:text-amber-500 group-hover:scale-110 transition-all duration-300">
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <span className="text-3xs font-semibold text-slate-400 uppercase tracking-widest">Image Area</span>
+                </div>
+              </div>
+              {/* Content */}
+              <div className="p-5 flex flex-col flex-grow">
+                <div className="mb-3">
+                  <span className="text-3xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-900 border border-blue-100">
+                    Academics
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-900 transition-colors mb-2">
+                  Micro-Teaching Practice
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed mb-4 flex-grow">
+                  Trainees practice classroom instruction in simulated teaching sessions, focusing on essential pedagogical skills and feedback.
+                </p>
+                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-2xs font-semibold text-slate-400 group-hover:text-blue-900 transition-colors">
+                  <span>Learn more</span>
+                  <svg className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            {/* Activity 2 */}
+            <div className="group bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:bg-white hover:border-slate-200/60 transition-all duration-300 flex flex-col h-full">
+              {/* Image Placeholder */}
+              <div className="relative aspect-video w-full bg-linear-to-br from-slate-50 to-slate-100 flex flex-col items-center justify-center border-b border-slate-100 group-hover:from-blue-50/50 group-hover:to-amber-50/30 transition-all duration-300">
+                <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px] opacity-60"></div>
+                <div className="relative z-10 flex flex-col items-center gap-2 p-4 text-center">
+                  <div className="p-3 bg-white rounded-full shadow-xs text-slate-400 group-hover:text-amber-500 group-hover:scale-110 transition-all duration-300">
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <span className="text-3xs font-semibold text-slate-400 uppercase tracking-widest">Image Area</span>
+                </div>
+              </div>
+              {/* Content */}
+              <div className="p-5 flex flex-col flex-grow">
+                <div className="mb-3">
+                  <span className="text-3xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-100">
+                    Training
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-900 transition-colors mb-2">
+                  Workshops & Seminars
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed mb-4 flex-grow">
+                  Regular expert-led workshops introducing trainees to modern educational tools, ICT integration, and class management techniques.
+                </p>
+                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-2xs font-semibold text-slate-400 group-hover:text-blue-900 transition-colors">
+                  <span>Learn more</span>
+                  <svg className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            {/* Activity 3 */}
+            <div className="group bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:bg-white hover:border-slate-200/60 transition-all duration-300 flex flex-col h-full">
+              {/* Image Placeholder */}
+              <div className="relative aspect-video w-full bg-linear-to-br from-slate-50 to-slate-100 flex flex-col items-center justify-center border-b border-slate-100 group-hover:from-blue-50/50 group-hover:to-amber-50/30 transition-all duration-300">
+                <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px] opacity-60"></div>
+                <div className="relative z-10 flex flex-col items-center gap-2 p-4 text-center">
+                  <div className="p-3 bg-white rounded-full shadow-xs text-slate-400 group-hover:text-amber-500 group-hover:scale-110 transition-all duration-300">
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <span className="text-3xs font-semibold text-slate-400 uppercase tracking-widest">Image Area</span>
+                </div>
+              </div>
+              {/* Content */}
+              <div className="p-5 flex flex-col flex-grow">
+                <div className="mb-3">
+                  <span className="text-3xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-100">
+                    Events
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-900 transition-colors mb-2">
+                  Cultural Exhibitions
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed mb-4 flex-grow">
+                  Co-curricular events, sports meets, and artistic exhibitions to build teamwork, creativity, and administrative skills.
+                </p>
+                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-2xs font-semibold text-slate-400 group-hover:text-blue-900 transition-colors">
+                  <span>Learn more</span>
+                  <svg className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            {/* Activity 4 */}
+            <div className="group bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:bg-white hover:border-slate-200/60 transition-all duration-300 flex flex-col h-full">
+              {/* Image Placeholder */}
+              <div className="relative aspect-video w-full bg-linear-to-br from-slate-50 to-slate-100 flex flex-col items-center justify-center border-b border-slate-100 group-hover:from-blue-50/50 group-hover:to-amber-50/30 transition-all duration-300">
+                <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px] opacity-60"></div>
+                <div className="relative z-10 flex flex-col items-center gap-2 p-4 text-center">
+                  <div className="p-3 bg-white rounded-full shadow-xs text-slate-400 group-hover:text-amber-500 group-hover:scale-110 transition-all duration-300">
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <span className="text-3xs font-semibold text-slate-400 uppercase tracking-widest">Image Area</span>
+                </div>
+              </div>
+              {/* Content */}
+              <div className="p-5 flex flex-col flex-grow">
+                <div className="mb-3">
+                  <span className="text-3xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-900 border border-purple-100">
+                    Outreach
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-900 transition-colors mb-2">
+                  Community Campaigns
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed mb-4 flex-grow">
+                  Social service camps, cleanliness campaigns, and literacy initiatives in neighboring villages, fostering community integration.
+                </p>
+                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-2xs font-semibold text-slate-400 group-hover:text-blue-900 transition-colors">
+                  <span>Learn more</span>
+                  <svg className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Campus Facilities Section */}
+      <section className="bg-slate-50 py-16 md:py-20 border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <h2 className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-3">
+              Infrastructure
+            </h2>
+            <p className="text-3xl font-serif font-bold text-slate-900 tracking-tight">
+              State-of-the-Art Facilities
+            </p>
+            <div className="w-12 h-1 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+            <p className="text-sm text-slate-500 mt-4 max-w-xl mx-auto">
+              Our campus provides an enriching academic ecosystem equipped with resources to foster modern teaching methodologies.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {campusFacilities.map((fac, idx) => (
+              <div
+                key={idx}
+                className="group bg-white border border-slate-100 p-6 rounded-2xl transition-all duration-300 hover:shadow-md hover:border-slate-200/60 flex flex-col items-start"
+              >
+                <div className="mb-4 bg-slate-50 group-hover:bg-amber-50 w-12 h-12 rounded-xl flex items-center justify-center border border-slate-100 group-hover:border-amber-100 transition-colors shadow-2xs">
+                  <span className="group-hover:scale-110 transition-transform">{fac.icon}</span>
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-blue-900 transition-colors">{fac.name}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{fac.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Campus Photo Gallery */}
+      <section className="bg-white py-16 md:py-20 border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <h2 className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-3">
+              Campus Gallery
+            </h2>
+            <p className="text-3xl font-serif font-bold text-slate-900 tracking-tight">
+              Life at SMMI & Campus Showcase
+            </p>
+            <div className="w-12 h-1 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+            <p className="text-sm text-slate-500 mt-4 max-w-xl mx-auto">
+              Explore snapshots of our infrastructure, laboratories, study halls, and student-teacher events.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            {/* Card 1: Main Campus Building */}
+            <div className="group bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 relative aspect-[4/3]">
+              <Image
+                src="/images/college-campus.png"
+                alt="SMMI Main Campus Building"
+                fill
+                className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
+              <div className="absolute bottom-0 left-0 p-5 text-white">
+                <span className="text-3xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm bg-amber-500 text-slate-950 mb-2 inline-block">
+                  Campus
+                </span>
+                <h3 className="text-base font-bold tracking-tight">Main Campus Building</h3>
+              </div>
+            </div>
+
+            {/* Card 2: Institutional Monogram */}
+            <div className="group bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 relative aspect-[4/3]">
+              <Image
+                src="/images/monogram.jpg"
+                alt="SMMI Institutional Monogram"
+                fill
+                className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
+              <div className="absolute bottom-0 left-0 p-5 text-white">
+                <span className="text-3xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm bg-amber-500 text-slate-950 mb-2 inline-block">
+                  Administration
+                </span>
+                <h3 className="text-base font-bold tracking-tight">Institutional Monogram</h3>
+              </div>
+            </div>
+
+            {/* Card 3: Modern Computer Center (Placeholder) */}
+            <div className="group bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 relative aspect-[4/3] flex flex-col items-center justify-center">
+              <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px] opacity-60"></div>
+              <div className="relative z-10 flex flex-col items-center gap-2 p-4 text-center">
+                <div className="p-3 bg-white rounded-full shadow-2xs text-slate-400 group-hover:text-amber-500 group-hover:scale-110 transition-all duration-300">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <span className="text-3xs font-semibold text-slate-400 uppercase tracking-widest">ICT Computer Lab</span>
+                <span className="text-2xs font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-100 mt-1">Image Pending</span>
+              </div>
+            </div>
+
+            {/* Card 4: Central Reading Library (Placeholder) */}
+            <div className="group bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 relative aspect-[4/3] flex flex-col items-center justify-center">
+              <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px] opacity-60"></div>
+              <div className="relative z-10 flex flex-col items-center gap-2 p-4 text-center">
+                <div className="p-3 bg-white rounded-full shadow-2xs text-slate-400 group-hover:text-amber-500 group-hover:scale-110 transition-all duration-300">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <span className="text-3xs font-semibold text-slate-400 uppercase tracking-widest">Central Library</span>
+                <span className="text-2xs font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-100 mt-1">Image Pending</span>
+              </div>
+            </div>
+
+            {/* Card 5: Science & Teaching Laboratory (Placeholder) */}
+            <div className="group bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 relative aspect-[4/3] flex flex-col items-center justify-center">
+              <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px] opacity-60"></div>
+              <div className="relative z-10 flex flex-col items-center gap-2 p-4 text-center">
+                <div className="p-3 bg-white rounded-full shadow-2xs text-slate-400 group-hover:text-amber-500 group-hover:scale-110 transition-all duration-300">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <span className="text-3xs font-semibold text-slate-400 uppercase tracking-widest">Science & Psychology Lab</span>
+                <span className="text-2xs font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-100 mt-1">Image Pending</span>
+              </div>
+            </div>
+
+            {/* Card 6: Seminar Auditorium (Placeholder) */}
+            <div className="group bg-slate-50 border border-slate-100 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 relative aspect-[4/3] flex flex-col items-center justify-center">
+              <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px] opacity-60"></div>
+              <div className="relative z-10 flex flex-col items-center gap-2 p-4 text-center">
+                <div className="p-3 bg-white rounded-full shadow-2xs text-slate-400 group-hover:text-amber-500 group-hover:scale-110 transition-all duration-300">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <span className="text-3xs font-semibold text-slate-400 uppercase tracking-widest">Seminar Auditorium</span>
+                <span className="text-2xs font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-100 mt-1">Image Pending</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Accordion Section */}
+      <section className="bg-white py-16 md:py-24 border-t border-slate-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-12">
+            <h2 className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-3">
+              FAQ
+            </h2>
+            <p className="text-3xl font-serif font-bold text-slate-900 tracking-tight">
+              Frequently Asked Questions
+            </p>
+            <div className="w-12 h-1 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+          </div>
+
+          <div className="space-y-4">
+            {faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={idx}
+                  className="bg-slate-50 border border-slate-100 rounded-xl overflow-hidden transition-all duration-200"
+                >
+                  <button
+                    onClick={() => toggleFaq(idx)}
+                    type="button"
+                    className="w-full flex items-center justify-between p-5 text-left font-semibold text-slate-800 hover:text-blue-900 transition-colors"
+                  >
+                    <span>{faq.question}</span>
+                    <svg
+                      className={`w-5 h-5 text-slate-500 transition-transform duration-300 shrink-0 ml-4 ${
+                        isOpen ? "transform rotate-180 text-amber-500" : ""
+                      }`}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                  <div
+                    className={`transition-all duration-300 ease-in-out overflow-hidden ${
+                      isOpen ? "max-h-[500px] border-t border-slate-100" : "max-h-0"
+                    }`}
+                  >
+                    <p className="p-5 text-xs md:text-sm text-slate-600 leading-relaxed font-sans bg-white">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
