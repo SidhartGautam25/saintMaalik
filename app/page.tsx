@@ -18,9 +18,9 @@ export default function Home() {
       <WelcomeSection />
       <LifeAtSMMI />
       <DirectorMessage />
-      <CampusActivities />
+
       <Facilities />
-      <CampusGallery />
+
       <FaqSection />
     </div>
   );

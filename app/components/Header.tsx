@@ -10,6 +10,8 @@ export default function Header() {
 
   const navLinks = [
     { name: "Home", href: "/" },
+    { name: "Aims & Objectives", href: "/aims-and-objectives" },
+    { name: "Gallery", href: "/gallery" },
     { name: "Downloads Center", href: "/downloads" },
     { name: "Contact Us", href: "/contact" },
   ];

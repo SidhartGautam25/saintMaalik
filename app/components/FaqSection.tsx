@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { themeConfig } from "../config/theme";
+import SectionWrapper from "./SectionWrapper";
 
 const faqs = [
   {
@@ -32,50 +34,74 @@ export default function FaqSection() {
     setOpenFaq(openFaq === idx ? null : idx);
   };
 
+  const theme = themeConfig.faqSection;
+
   return (
-    <section className="bg-white py-16 md:py-24 border-t border-slate-100">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+    <SectionWrapper theme={theme}>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+        
+        {/* Header Block */}
         <div className="text-center mb-12">
-          <h2 className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-3">
-            FAQ
-          </h2>
-          <p className="text-3xl font-serif font-bold text-slate-900 tracking-tight">
+          {/* Got Questions Badge */}
+          <div className="flex justify-center mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#dbebff] border border-blue-100/50 text-[#0066ff] text-2xs font-extrabold uppercase tracking-widest shadow-xs">
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Got Questions?</span>
+            </div>
+          </div>
+          
+          <h2 className="text-3xl md:text-4xl font-serif font-bold tracking-tight text-blue-950">
             Frequently Asked Questions
+          </h2>
+          <div className="w-10 h-1 bg-[#0066ff] mx-auto mt-3.5 rounded-full"></div>
+          <p className="text-xs mt-4 max-w-lg mx-auto leading-relaxed text-slate-655">
+            Find answers to commonly asked questions about our teacher training programs, admission eligibility, and infrastructure.
           </p>
-          <div className="w-12 h-1 bg-amber-500 mx-auto mt-4 rounded-full"></div>
         </div>
 
+        {/* Accordions Container */}
         <div className="space-y-4">
           {faqs.map((faq, idx) => {
             const isOpen = openFaq === idx;
             return (
               <div
                 key={idx}
-                className="bg-slate-50 border border-slate-100 rounded-xl overflow-hidden transition-all duration-200"
+                className={`group rounded-xl overflow-hidden transition-all duration-300 border ${
+                  isOpen
+                    ? "border-blue-200 bg-white shadow-md shadow-blue-100/30"
+                    : "border-slate-200/60 bg-white/90 hover:border-blue-200 shadow-xs hover:shadow-xs"
+                }`}
               >
                 <button
                   onClick={() => toggleFaq(idx)}
                   type="button"
-                  className="w-full flex items-center justify-between p-5 text-left font-semibold text-slate-800 hover:text-blue-900 transition-colors"
-                >
-                  <span>{faq.question}</span>
-                  <svg
-                    className={`w-5 h-5 text-slate-500 transition-transform duration-300 shrink-0 ml-4 ${
-                      isOpen ? "transform rotate-180 text-amber-500" : ""
-                    }`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-                <div
-                  className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                    isOpen ? "max-h-[500px] border-t border-slate-100" : "max-h-0"
+                  className={`w-full flex items-center justify-between p-5 text-left font-serif font-bold text-sm md:text-base transition-colors ${
+                    isOpen ? "text-[#0066ff] bg-blue-50/20" : "text-blue-950 hover:text-[#0066ff]"
                   }`}
                 >
-                  <p className="p-5 text-xs md:text-sm text-slate-600 leading-relaxed font-sans bg-white">
+                  <span className="pr-4">{faq.question}</span>
+                  
+                  {/* Rotating Chevron bubble indicator */}
+                  <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
+                    isOpen 
+                      ? "bg-[#0066ff] text-white rotate-180" 
+                      : "bg-slate-100 text-slate-400 group-hover:bg-blue-50 group-hover:text-[#0066ff]"
+                  }`}>
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
+                </button>
+                
+                {/* Answer Slide-down container */}
+                <div
+                  className={`transition-all duration-300 ease-in-out overflow-hidden ${
+                    isOpen ? "max-h-[500px] border-t border-blue-50/50" : "max-h-0"
+                  }`}
+                >
+                  <p className="p-5 text-xs md:text-sm leading-relaxed font-sans text-slate-655 bg-slate-50/20">
                     {faq.answer}
                   </p>
                 </div>
@@ -83,7 +109,8 @@ export default function FaqSection() {
             );
           })}
         </div>
+
       </div>
-    </section>
+    </SectionWrapper>
   );
 }
